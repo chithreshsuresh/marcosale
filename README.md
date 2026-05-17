@@ -4,9 +4,8 @@ A sleek, privacy-focused, single-page web application designed to instantly calc
 
 🚀 **[CLICK HERE TO USE THE LIVE APP](https://chithreshsuresh.github.io/marcosale/)**
 
----
 
-## 🤖 AI Studio Engineering Prompts
+
 
 This application was generated entirely using generative AI. Below are the precise prompts used in Google AI Studio (Gemini 1.5 Pro) to design, style, and code the application.
 
