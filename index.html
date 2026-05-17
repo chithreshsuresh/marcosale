@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacroScale Pro | Performance HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #111111;
+            --primary: #A855F7; /* Electric Purple */
+            --secondary: #FF6B00; /* Vibrant Orange */
+            --accent: #FF2D55; /* Hot Pink */
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+            --border: #262626;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Sex Toggle */
+        .sex-toggle {
+            display: flex;
+            background: var(--bg);
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .sex-toggle input { display: none; }
+        .sex-toggle label {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 10px;
+            color: var(--text-dim);
+            transition: 0.3s;
+        }
+
+        .sex-toggle input:checked + label {
+            background: var(--primary);
+            color: white;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Sleek Number Input Wrapper */
+        .number-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 45px 16px 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            outline: none;
+            -moz-appearance: textfield; /* Firefox */
+        }
+
+        /* Hide default Chrome/Safari spinners */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Custom Sleek Arrows */
+        .input-arrows {
+            position: absolute;
+            right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .arrow-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            opacity: 0.4;
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+
+        .arrow-btn:hover { opacity: 1; }
+
+        .arrow-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke-width: 3px;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            background: white;
+            color: black;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-calculate:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Results Display */
+        #results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .main-calories {
+            text-align: center;
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg) 100%);
+            padding: 40px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .main-calories .val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            line-height: 0.8;
+            color: white;
+        }
+
+        .main-calories .tag {
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        .macro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .macro-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .macro-box .m-label { font-size: 0.65rem; font-weight: 700; color: var(--text-dim); margin-bottom: 5px; }
+        .macro-box .m-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; }
+        .protein .m-val { color: var(--primary); }
+        .fats .m-val { color: var(--secondary); }
+        .carbs .m-val { color: var(--accent); }
+
+        /* Explanation Section */
+        .insight-card {
+            background: rgba(168, 85, 247, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 12px;
+        }
+
+        .insight-card h3 { font-size: 0.85rem; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
+        .insight-card p { font-size: 0.85rem; line-height: 1.5; color: var(--text-dim); }
+
+        .deficit-pill {
+            background: var(--accent);
+            color: white;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-reset {
+            display: block;
+            margin: 20px auto;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @media (max-width: 450px) {
+            header h1 { font-size: 2.8rem; }
+            .main-calories .val { font-size: 4.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MacroScale Pro</h1>
+    </header>
+
+    <div class="input-card">
+        <span class="label">Biological Sex</span>
+        <div class="sex-toggle">
+            <input type="radio" name="sex" id="male" value="male" checked>
+            <label for="male">MALE</label>
+            <input type="radio" name="sex" id="female" value="female">
+            <label for="female">FEMALE</label>
+        </div>
+
+        <div class="input-row">
+            <div>
+                <span class="label">Height (cm)</span>
+                <div class="number-input-wrapper">
+                    <input type="number" id="height" value="175">
+                    <div class="input-arrows">
+                        <button class="arrow-btn" onclick="stepInput('height', 1)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 15l-6-6-6 6"/></svg>
+                        </button>
+                        <button class="arrow-btn" onclick="stepInput('height', -1)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <span class="label">Weight (kg)</span>
+                <div class="number-input-wrapper">
+                    <input type="number" id="weight" value="85">
+                    <div class="input-arrows">
+                        <button class="arrow-btn" onclick="stepInput('weight', 1)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 15l-6-6-6 6"/></svg>
+                        </button>
+                        <button class="arrow-btn" onclick="stepInput('weight', -1)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-calculate" onclick="calculate()">Recalibrate My Metrics</button>
+        <button class="btn-reset" onclick="resetApp()">Clear Profile</button>
+    </div>
+
+    <div id="results">
+        <div class="main-calories">
+            <div class="val" id="res-cals">0000</div>
+            <div class="tag">Daily Target Calories</div>
+        </div>
+
+        <div class="deficit-pill">
+            STRATEGIC DEFICIT: -<span id="res-deficit">0</span> KCAL / DAY
+        </div>
+
+        <div class="macro-grid">
+            <div class="macro-box protein">
+                <div class="m-label">PROTEIN (G)</div>
+                <div class="m-val" id="res-protein">0.0</div>
+            </div>
+            <div class="macro-box fats">
+                <div class="m-label">FATS (G)</div>
+                <div class="m-val" id="res-fats">0.0</div>
+            </div>
+            <div class="macro-box carbs">
+                <div class="m-label">CARBS (G)</div>
+                <div class="m-val" id="res-carbs">0.0</div>
+            </div>
+            <div class="macro-box">
+                <div class="m-label">FIBER (G)</div>
+                <div class="m-val" id="res-fiber">0.0</div>
+            </div>
+        </div>
+
+        <div class="insight-card">
+            <h3>What is IBW? (Ideal Body Weight)</h3>
+            <p>Your <strong>IBW (<span id="exp-ibw">--</span> kg)</strong> is the optimal baseline for your height. We calculate nutrition based on this target to ensure you're feeding your future self, not just maintaining current body mass.</p>
+        </div>
+
+        <div class="insight-card" style="border-color: var(--secondary);">
+            <h3 style="color: var(--secondary);">What is TDEE? (Maintenance)</h3>
+            <p>Your <strong>TDEE (<span id="exp-tdee">--</span> kcal)</strong> represents your Total Daily Energy Expenditure—the fuel required to stay at your current weight. Our strategic deficit pushes your body to utilize fat stores for energy.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Custom Arrow Logic
+    function stepInput(id, amount) {
+        const el = document.getElementById(id);
+        const current = parseFloat(el.value) || 0;
+        el.value = Math.max(0, current + amount);
+    }
+
+    function calculate() {
+        const height = parseFloat(document.getElementById('height').value);
+        const weight = parseFloat(document.getElementById('weight').value);
+        const sex = document.querySelector('input[name="sex"]:checked').value;
+
+        if (!height || height < 50 || !weight || weight < 20) {
+            alert("VALID BIOMETRICS REQUIRED.");
+            return;
+        }
+
+        // 1. IBW (Devine)
+        const inches = height / 2.54;
+        const over5ft = inches - 60;
+        let ibw = (sex === 'male') ? 50.0 + (2.3 * over5ft) : 45.5 + (2.3 * over5ft);
+        if (ibw < 40) ibw = 40; 
+
+        // 2. Metrics
+        const maintenance = weight * 31;
+        const targetCals = ibw * 28;
+        const deficit = maintenance - targetCals;
+
+        // 3. Macros
+        const pG = ibw * 2;
+        const fG = targetCals / 36;
+        const cG = (targetCals - (pG * 4) - (fG * 9)) / 4;
+        const fibG = (targetCals / 1000) * 14;
+
+        // 4. Update HUD
+        document.getElementById('res-cals').innerText = Math.round(targetCals);
+        document.getElementById('res-deficit').innerText = Math.max(0, Math.round(deficit));
+        document.getElementById('res-protein').innerText = pG.toFixed(1);
+        document.getElementById('res-fats').innerText = fG.toFixed(1);
+        document.getElementById('res-carbs').innerText = Math.max(0, cG).toFixed(1);
+        document.getElementById('res-fiber').innerText = fibG.toFixed(1);
+        document.getElementById('exp-ibw').innerText = ibw.toFixed(1);
+        document.getElementById('exp-tdee').innerText = Math.round(maintenance);
+
+        // 5. Reveal
+        document.getElementById('results').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function resetApp() {
+        document.getElementById('height').value = '175';
+        document.getElementById('weight').value = '85';
+        document.getElementById('results').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
